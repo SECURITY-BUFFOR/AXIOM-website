@@ -1,27 +1,27 @@
 ---
 title: 'AXIOM — Pentest Reporting Platform'
-description: 'AXIOM is a pentest reporting platform by Security Buffor: structured findings, CVSS scoring, live collaboration, scanner imports, and client-ready PDF reports.'
+description: 'AXIOM is a self-hosted pentest reporting platform by Security Buffor: Markdown findings, CVSS scoring, real-time collaboration, scanner imports, SysReptor-compatible designs and client-ready PDF reports.'
 
 hero:
   kicker: 'Pentest reporting platform'
   lead: 'Findings in. Reports out.'
-  text: 'Create findings, generate PDF reports, and collaborate in real time — one workspace for the whole engagement.'
-  screen: 'images/axiom/slides/04-project-overview.png'
-  screen_alt: 'AXIOM project workspace with findings, members, notes, and report actions'
-  screen_title: 'AXIOM — PROJECT WORKSPACE'
+  text: 'Write findings in Markdown with your team, design the report in HTML, and publish a client-ready PDF, all on your own servers.'
+  screen: 'images/axiom/slides/03-finding-editor.png'
+  screen_alt: 'AXIOM finding editor with CVSS score, CWE, affected component and a split Markdown editor'
+  screen_title: 'AXIOM — FINDING EDITOR'
   primary: { text: 'Take the tour', url: '#tour' }
-  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
+  secondary: { text: 'View on GitHub', url: 'https://github.com/SECURITY-BUFFOR/AXIOM' }
   specs:
     - { key: 'Scoring', value: 'CVSS 3.1 + 4.0' }
     - { key: 'Output', value: 'PDF via WeasyPrint' }
-    - { key: 'Editing', value: 'Live, conflict-free' }
-    - { key: 'Import', value: 'Burp · Nessus · Nmap · ZAP' }
+    - { key: 'Import', value: 'Nessus · Nmap' }
+    - { key: 'Designs', value: 'SysReptor-compatible' }
 
 trust:
   items:
     - { name: 'Self-hosted', text: 'Runs entirely on your own infrastructure. No engagement data leaves it.' }
-    - { name: 'Encrypted at rest', text: 'Uploads and secrets sealed with AES-256-GCM.' }
-    - { name: 'Hardened access', text: 'TOTP, FIDO2, and backup codes on every operator account.' }
+    - { name: 'Encrypted at rest', text: 'Projects, notes, files and history sealed with AES-256-GCM.' }
+    - { name: 'Hardened access', text: 'TOTP, FIDO2, backup codes and single sign-on for every account.' }
 
 pipeline:
   title: 'Engagement pipeline'
@@ -34,28 +34,34 @@ pipeline:
 
 tour:
   title: 'Product tour'
-  text: 'Follow an assessment from secure access and reusable project types through findings, collaboration, and client-ready reports.'
+  text: 'Follow an assessment from sign-in through findings, review and notes to the designed, client-ready report.'
 
 features:
   title: 'Features'
-  text: 'Professional pentest reporting with a terminal-noir aesthetic.'
+  text: 'Everything a reporting team needs, in one application you run yourself.'
   items:
     - name: 'PDF report generation'
-      description: 'WeasyPrint-powered output with cover pages, automatic table of contents, severity-coloured finding cards, and full MonoBlood styling.'
+      description: 'Designs are HTML and CSS with Vue templates, laid out by WeasyPrint: cover pages, running headers, page numbers, table of contents, charts and accessible PDF/UA output.'
     - name: 'Real-time collaboration'
-      description: 'Several pentesters edit the same project at once — Yjs-powered conflict-free editing with live cursor presence.'
+      description: 'Several pentesters edit the same finding at once, with live cursors, comments on the exact text, @mentions and a full version history.'
     - name: 'Finding management'
-      description: 'CVSS 3.1 and 4.0 scoring, severity classification, and structured fields for observation, impact, and recommendation.'
-    - name: 'Custom project types'
-      description: 'Define report sections, finding fields, HTML templates, and CSS per engagement type, then reuse them across teams.'
+      description: 'CVSS 3.1 and 4.0 vectors, CWE, affected components and Markdown fields, with a library of reusable finding templates in several languages.'
+    - name: 'SysReptor-compatible designs'
+      description: 'Import designs, projects, finding templates and notes exported from SysReptor. Same design format, template syntax and REST API, so a design renders the same report.'
     - name: 'Scanner import'
-      description: 'Bring findings in from Burp Suite, Nessus, Nmap, and ZAP. The importer registry is extensible through plugins.'
+      description: 'Turn Nessus and Nmap results into findings, matched to your finding templates.'
     - name: 'Plugin system'
-      description: 'Extend AXIOM with Django app plugins: API endpoints, template tags, signal handlers, importers, and frontend pages.'
+      description: 'Sandboxed WebAssembly plugins and sidecar services in any language add API routes, react to events and add pages to the interface.'
+    - name: 'AI assistant'
+      description: 'Ask questions about a project or let the agent draft findings and edits, always within the permissions of the user. Works with Anthropic and OpenAI-compatible models.'
+    - name: 'Notes and sharing'
+      description: 'Project and personal notebooks with Markdown, checklists and drawings. Share a note with your customer through a password-protected link.'
+    - name: 'Archiving and backups'
+      description: 'Archive finished projects encrypted to your team’s OpenPGP keys, and take encrypted full backups from the interface or the command line.'
 
 showcase:
   title: 'Report template'
-  text: 'Start from a complete A4 report design instead of a blank page. Drop it into a project type and adapt it to your house style.'
+  text: 'Start from a complete A4 report design instead of a blank page. Import it as a design and adapt it to your house style.'
   chips_label: "What's inside"
   scale_label: 'Severity scale'
   chips:
@@ -71,19 +77,19 @@ showcase:
 
 modules:
   title: 'Plugins'
-  text: 'AXIOM plugins are regular Django apps. Each one can add its own endpoints, importers, report helpers, and pages to the workspace.'
+  text: 'Extend AXIOM without forking it. WebAssembly plugins run sandboxed inside AXIOM; sidecar plugins are your own services in any language.'
   points_label: 'Extension points'
   extensions:
-    - { name: 'API endpoint', text: 'Add routes under /api/plugins/' }
-    - { name: 'Template tags', text: 'Custom tags and filters for reports' }
-    - { name: 'Importer', text: 'Turn any file format into findings' }
-    - { name: 'Signals', text: 'React to project and finding events' }
-    - { name: 'Frontend', text: 'Embed a page in the AXIOM sidebar' }
+    - { name: 'API routes', text: 'Add endpoints under /api/plugins/' }
+    - { name: 'Events', text: 'React to project and finding events' }
+    - { name: 'Frontend', text: 'Add pages to the main and project menus' }
+    - { name: 'Settings', text: 'Own settings and a private key-value store' }
+    - { name: 'AXIOM API', text: 'Call the API as the requesting user' }
 
 cta:
-  kicker: 'Get in touch'
-  title: 'See AXIOM on a real engagement.'
-  text: 'AXIOM is not public. Reach out for a walkthrough or to hear when it becomes available.'
-  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
-  secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
+  kicker: 'Get started'
+  title: 'Run AXIOM on your own servers.'
+  text: 'Install it on a Linux host with Docker. Bring your SysReptor designs or start from the built-in report design.'
+  primary: { text: 'Install guide', url: 'https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/docs/install.md' }
+  secondary: { text: 'View on GitHub', url: 'https://github.com/SECURITY-BUFFOR/AXIOM' }
 ---
