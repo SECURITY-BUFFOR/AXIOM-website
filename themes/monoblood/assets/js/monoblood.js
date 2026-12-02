@@ -11,7 +11,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matc
 function applyTheme(theme) {
   root.setAttribute("data-theme", theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0b0b0b" : "#f3f2ef");
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#151a23" : "#f3f5f8");
   document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
     btn.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   });

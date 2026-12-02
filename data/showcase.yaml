@@ -1,9 +1,10 @@
 # Slot 5 — the flagship artefact this product ships with.
-- name: MonoBlood Pentest Report
+- name: Security Buffor MonoBlood Report
   category: Complete report design
-  description: A complete A4 security-assessment report foundation with cover, table of contents, findings, severity system, tables, and print styling.
-  image: /images/designs/monoblood-pentest-report.svg
-  alt: "MonoBlood pentest report design: cover page and findings overview"
-  link: /examples/designs/monoblood-pentest-report.html
-  link_text: View example
+  description: A complete A4 penetration test report in Polish, in the MonoBlood style. Cover, cover letter, contacts, management summary with a findings chart, finding cards, remediation plan and severity appendix. Import the archive under Designs → Import.
+  image: images/designs/security-buffor-monoblood-report.png
+  alt: "Security Buffor MonoBlood report: cover page, results summary with severity chart, and a finding card"
+  link: /examples/designs/security-buffor-monoblood-report.pdf
   preview_title: REPORT.PDF — PREVIEW
+  cta_url: /downloads/design-security-buffor-monoblood.tar.gz
+  cta_text: Download design
