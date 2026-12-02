@@ -10,7 +10,7 @@ hero:
   screen_alt: 'AXIOM finding editor with CVSS score, CWE, affected component and a split Markdown editor'
   screen_title: 'AXIOM — FINDING EDITOR'
   primary: { text: 'Take the tour', url: '#tour' }
-  secondary: { text: 'View on GitHub', url: 'https://github.com/SECURITY-BUFFOR/AXIOM' }
+  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
   specs:
     - { key: 'Scoring', value: 'CVSS 3.1 + 4.0' }
     - { key: 'Output', value: 'PDF via WeasyPrint' }
@@ -87,9 +87,9 @@ modules:
     - { name: 'AXIOM API', text: 'Call the API as the requesting user' }
 
 cta:
-  kicker: 'Get started'
-  title: 'Run AXIOM on your own servers.'
-  text: 'Install it on a Linux host with Docker. Bring your SysReptor designs or start from the built-in report design.'
-  primary: { text: 'Install guide', url: 'https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/docs/install.md' }
-  secondary: { text: 'View on GitHub', url: 'https://github.com/SECURITY-BUFFOR/AXIOM' }
+  kicker: 'Get in touch'
+  title: 'See AXIOM on a real engagement.'
+  text: 'AXIOM runs on your own servers. Reach out for a walkthrough or to hear when it becomes available.'
+  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
+  secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
 ---
