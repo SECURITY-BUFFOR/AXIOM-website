@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p class="brand">
+    <a href="{{ site.Params.home }}"><img src="{{ "images/logo.png" | relURL }}" alt="" width="48" height="48"><span>SECURITY-BUFFOR</span></a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  </p>
+  <nav aria-label="Main">
+    <ul>
+      {{- range site.Menus.main }}
+      <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+</body>
+</html>

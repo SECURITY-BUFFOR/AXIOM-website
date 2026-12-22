@@ -1,95 +1,91 @@
----
-title: 'AXIOM — Pentest Reporting Platform'
-description: 'AXIOM is a self-hosted pentest reporting platform by Security Buffor: Markdown findings, CVSS scoring, real-time collaboration, scanner imports, SysReptor-compatible designs and client-ready PDF reports.'
++++
+lead = 'Write pentest reports in Markdown, design them in HTML, deliver them as PDF, on your own servers.'
+text = 'AXIOM is for security teams who want their findings, evidence and customer data to stay on infrastructure they control. It is free software under the AGPL.'
 
-hero:
-  kicker: 'Pentest reporting platform'
-  lead: 'Findings in. Reports out.'
-  text: 'Write findings in Markdown with your team, design the report in HTML, and publish a client-ready PDF, all on your own servers.'
-  screen: 'images/axiom/slides/03-finding-editor.png'
-  screen_alt: 'AXIOM finding editor with CVSS score, CWE, affected component and a split Markdown editor'
-  screen_title: 'AXIOM — FINDING EDITOR'
-  primary: { text: 'Take the tour', url: '#tour' }
-  secondary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
-  specs:
-    - { key: 'Scoring', value: 'CVSS 3.1 + 4.0' }
-    - { key: 'Output', value: 'PDF via WeasyPrint' }
-    - { key: 'Import', value: 'Nessus · Nmap' }
-    - { key: 'Designs', value: 'SysReptor-compatible' }
+[[actions]]
+  label = 'Source code'
+  url = 'https://github.com/SECURITY-BUFFOR/AXIOM'
+[[actions]]
+  label = 'Documentation'
+  url = 'https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/docs/README.md'
+[[actions]]
+  label = 'Request a demo'
+  url = 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo'
 
-trust:
-  items:
-    - { name: 'Self-hosted', text: 'Runs entirely on your own infrastructure. No engagement data leaves it.' }
-    - { name: 'Encrypted at rest', text: 'Projects, notes, files and history sealed with AES-256-GCM.' }
-    - { name: 'Hardened access', text: 'TOTP, FIDO2, backup codes and single sign-on for every account.' }
+[[features]]
+  name = 'Findings'
+  text = 'CVSS 3.1 and 4.0, CWE, affected components and Markdown fields, with a library of reusable templates in several languages.'
+[[features]]
+  name = 'Working together'
+  text = 'Several people can edit the same finding at once, with live cursors, comments on the exact text, mentions and a full version history.'
+[[features]]
+  name = 'Report designs'
+  text = 'HTML and CSS with Vue templates, laid out by WeasyPrint: cover pages, running headers, page numbers, a table of contents, charts and accessible PDF/UA output.'
+[[features]]
+  name = 'SysReptor import'
+  text = 'Designs, projects, finding templates and notes exported from SysReptor import as they are. The design format, template syntax and REST API match, so a design renders the same report.'
+[[features]]
+  name = 'Scanner import'
+  text = 'Nessus and Nmap results become findings, matched to your templates.'
+[[features]]
+  name = 'Notes'
+  text = 'Project and personal notebooks with Markdown, checklists and drawings. A note can be shared with a customer through a password-protected link.'
+[[features]]
+  name = 'AI assistant'
+  text = 'Answers questions about a project and drafts findings and edits, within the permissions of the person asking. Works with Anthropic and OpenAI-compatible models.'
+[[features]]
+  name = 'Sign-in'
+  text = 'TOTP, FIDO2, backup codes and single sign-on.'
+[[features]]
+  name = 'Encryption'
+  text = 'Projects, notes, files and history are encrypted at rest with AES-256-GCM. Finished projects can be archived to your team’s OpenPGP keys, and full backups are encrypted too.'
 
-pipeline:
-  title: 'Engagement pipeline'
-  steps:
-    - { name: 'Import', text: 'Pull scanner output into findings.' }
-    - { name: 'Author', text: 'Write from structured templates.' }
-    - { name: 'Score', text: 'Rate severity with built-in CVSS.' }
-    - { name: 'Review', text: 'Comment and co-edit live.' }
-    - { name: 'Deliver', text: 'Export a client-ready PDF.' }
+[[sections]]
+  id = 'install'
+  title = 'Install'
+  text = 'You need a Linux host with Docker and the Compose plugin, 2 CPU cores and 4 GB of RAM.'
+  code = '''
+git clone https://github.com/SECURITY-BUFFOR/AXIOM.git axiom && cd axiom
+deploy/install.sh --host axiom.example.com'''
+  note = 'The script asks for the first admin account, builds the images and starts everything. Put a TLS reverse proxy in front of it.'
+  [[sections.links]]
+    label = 'Install guide'
+    url = 'https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/docs/install.md'
+  [[sections.links]]
+    label = 'Moving from SysReptor'
+    url = 'https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/docs/migration-from-sysreptor.md'
 
-tour:
-  title: 'Product tour'
-  text: 'Follow an assessment from sign-in through findings, review and notes to the designed, client-ready report.'
+[[sections]]
+  id = 'report'
+  title = 'Report design to start from'
+  text = 'The Security Buffor report design, in Polish, on A4: cover, cover letter, contacts, management summary with a findings chart, finding cards, remediation plan and severity appendix. Import the archive under Designs and change it to suit you.'
+  [sections.image]
+    file = 'images/report.png'
+    alt = 'Three pages of the report: cover, results summary with a severity chart, and a finding'
+  [[sections.links]]
+    label = 'Download the design'
+    url = '/downloads/design-security-buffor-monoblood.tar.gz'
+  [[sections.links]]
+    label = 'Open the example PDF'
+    url = '/examples/designs/security-buffor-monoblood-report.pdf'
 
-features:
-  title: 'Features'
-  text: 'Everything a reporting team needs, in one application you run yourself.'
-  items:
-    - name: 'PDF report generation'
-      description: 'Designs are HTML and CSS with Vue templates, laid out by WeasyPrint: cover pages, running headers, page numbers, table of contents, charts and accessible PDF/UA output.'
-    - name: 'Real-time collaboration'
-      description: 'Several pentesters edit the same finding at once, with live cursors, comments on the exact text, @mentions and a full version history.'
-    - name: 'Finding management'
-      description: 'CVSS 3.1 and 4.0 vectors, CWE, affected components and Markdown fields, with a library of reusable finding templates in several languages.'
-    - name: 'SysReptor-compatible designs'
-      description: 'Import designs, projects, finding templates and notes exported from SysReptor. Same design format, template syntax and REST API, so a design renders the same report.'
-    - name: 'Scanner import'
-      description: 'Turn Nessus and Nmap results into findings, matched to your finding templates.'
-    - name: 'Plugin system'
-      description: 'Sandboxed WebAssembly plugins and sidecar services in any language add API routes, react to events and add pages to the interface.'
-    - name: 'AI assistant'
-      description: 'Ask questions about a project or let the agent draft findings and edits, always within the permissions of the user. Works with Anthropic and OpenAI-compatible models.'
-    - name: 'Notes and sharing'
-      description: 'Project and personal notebooks with Markdown, checklists and drawings. Share a note with your customer through a password-protected link.'
-    - name: 'Archiving and backups'
-      description: 'Archive finished projects encrypted to your team’s OpenPGP keys, and take encrypted full backups from the interface or the command line.'
-
-showcase:
-  title: 'Report template'
-  text: 'Start from a complete A4 report design instead of a blank page. Import it as a design and adapt it to your house style.'
-  chips_label: "What's inside"
-  scale_label: 'Severity scale'
-  chips:
-    - 'Cover page'
-    - 'Table of contents'
-    - 'Finding cards'
-    - 'Severity system'
-    - 'Data tables'
-    - 'Code blocks'
-    - 'Lists & markers'
-    - 'Typography'
-  scale: ['Critical', 'High', 'Medium', 'Low', 'Info']
-
-modules:
-  title: 'Plugins'
-  text: 'Extend AXIOM without forking it. WebAssembly plugins run sandboxed inside AXIOM; sidecar plugins are your own services in any language.'
-  points_label: 'Extension points'
-  extensions:
-    - { name: 'API routes', text: 'Add endpoints under /api/plugins/' }
-    - { name: 'Events', text: 'React to project and finding events' }
-    - { name: 'Frontend', text: 'Add pages to the main and project menus' }
-    - { name: 'Settings', text: 'Own settings and a private key-value store' }
-    - { name: 'AXIOM API', text: 'Call the API as the requesting user' }
-
-cta:
-  kicker: 'Get in touch'
-  title: 'See AXIOM on a real engagement.'
-  text: 'AXIOM runs on your own servers. Reach out for a walkthrough or to hear when it becomes available.'
-  primary: { text: 'Request a demo', url: 'mailto:h4mr3r@securitybuffor.com?subject=AXIOM%20demo' }
-  secondary: { text: 'More from Security Buffor', url: 'https://securitybuffor.com' }
----
+[[sections]]
+  id = 'plugins'
+  title = 'Plugins'
+  text = 'Plugins extend AXIOM without a fork. They run either as sandboxed WebAssembly inside AXIOM, or as your own service in any language beside it.'
+  [[sections.items]]
+    name = 'API routes'
+    text = 'Add endpoints under /api/plugins/.'
+  [[sections.items]]
+    name = 'Events'
+    text = 'React to changes in projects and findings.'
+  [[sections.items]]
+    name = 'Pages'
+    text = 'Add pages to the main menu and the project menu.'
+  [[sections.items]]
+    name = 'Settings'
+    text = 'Keep settings and a private key-value store.'
+  [[sections.items]]
+    name = 'AXIOM API'
+    text = 'Call the API as the person who made the request.'
++++

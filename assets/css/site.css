@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "IBM VGA";
+  src: url("/fonts/ibm-vga-9x16.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM CGA";
+  src: url("/fonts/ibm-cga-8x8.woff2") format("woff2");
+  font-display: block;
+}
+
+/* Same look as securitybuffor.com. --on is this product's one colour: only ever a
+   solid field with white text on it, for whatever is lit or selected. Type sizes are multiples of 16px, the font's native
+   size, so its pixels stay square. */
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey: #c0c0c0;
+  --dim: #808080;
+  --on: #0b7a80;
+  /* where the symbol sits on the computer screen, in characters */
+  --symbol-x: 36.5;
+  --symbol-y: 22.5;
+  --gutter: clamp(16px, 4vw, 48px);
+  --page: 936px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+html { background: var(--black); color-scheme: dark; scrollbar-color: var(--dim) var(--black); scroll-padding-top: 88px; }
+body {
+  color: var(--grey);
+  font: 16px/24px "IBM VGA", ui-monospace, monospace;
+}
+h1, h2, h3, b, strong { font-weight: normal; color: var(--white); }
+h1 { font-size: 32px; line-height: 32px; }
+h2, h3 { font-size: inherit; }
+::selection { background: var(--on); color: var(--white); }
+
+a { color: var(--white); text-underline-offset: 4px; }
+a:hover, a:focus-visible, [aria-selected="true"], button:hover, button:focus-visible {
+  background: var(--on);
+  color: var(--white);
+  text-decoration-color: transparent;
+}
+:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+.bright { color: var(--white); }
+.sr, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.skip:focus { position: absolute; z-index: 2; top: 8px; left: 8px; padding: 8px 16px; }
+
+/* ---- Typed art. --c is the size of one character, which is one logo pixel. ---- */
+.computer, .typed { --c: 5px; }
+.computer pre, .typed pre {
+  font: var(--c)/1 "IBM CGA", monospace;
+  text-rendering: geometricPrecision;
+  -webkit-text-size-adjust: none; text-size-adjust: none;
+  user-select: none;
+}
+.computer { position: relative; width: calc(92 * var(--c)); height: calc(92 * var(--c)); }
+.computer i { font-style: normal; }
+.computer .w { color: var(--white); }
+.computer .g { color: var(--grey); }
+.computer .d { color: var(--dim); }
+.computer .r { background: var(--on); color: var(--white); }
+/* the shadow closes hairline gaps between rows when --c is a fraction of a pixel */
+.computer .s { background: var(--on); box-shadow: 0 1px var(--on); }
+.computer.is-off .s { background: none; box-shadow: none; }
+.computer .symbol {
+  position: absolute; left: calc(var(--symbol-x) * var(--c)); top: calc(var(--symbol-y) * var(--c));
+  font-size: calc(var(--c) / 2); color: var(--white);
+}
+.typed { color: var(--white); display: flex; flex-wrap: wrap; gap: calc(3 * var(--c)) calc(8 * var(--c)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The screen comes on from its middle row outwards, then the symbol is drawn. */
+  .hero .s { animation: light 1ms calc(500ms + var(--d) * 22ms) backwards; }
+  .hero .symbol i { animation: type 1ms calc(850ms + var(--i) * 45ms) backwards; }
+}
+@keyframes light { from { background: none; box-shadow: none; } }
+@keyframes type { from { visibility: hidden; } }
+
+/* ---- Menu: the same bar on every page, always in view ---- */
+.top {
+  position: sticky; top: 0; z-index: 1; background: var(--black);
+  display: flex; align-items: center; justify-content: space-between; gap: 0 32px;
+  min-height: 64px; padding-inline: max(var(--gutter), (100% - var(--page)) / 2);
+}
+.brand, .brand a { display: flex; align-items: center; gap: 12px; }
+.brand a { text-decoration: none; }
+.top ul { display: flex; gap: 8px; }
+.top nav a { display: block; padding: 8px 12px; text-decoration: none; }
+
+@media (max-width: 760px) {
+  /* The logo row scrolls away and the menu row stays. */
+  .top { flex-wrap: wrap; top: -56px; }
+  .brand { width: 100%; height: 56px; }
+  .top nav { width: 100%; }
+  .top ul { justify-content: space-between; flex-wrap: wrap; gap: 0; margin-inline: -8px; }
+  .top nav a { padding: 12px 5px; }
+}
+
+/* ---- Page ---- */
+main { width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 24px 80px; }
+section + section { margin-top: 64px; }
+section > h2 { padding: 4px 12px; background: var(--on); margin-bottom: 24px; }
+section > p { max-width: 70ch; }
+section > * + p { margin-top: 16px; }
+
+.hero { display: grid; gap: 40px; align-items: center; }
+.hero h1 { margin-bottom: 24px; }
+.hero .typed { --c: min((100vw - 2 * var(--gutter)) / 48, 7px); }
+.hero .computer { --c: min((100vw - 2 * var(--gutter)) / 92, 5px); margin-inline: auto; }
+.hero p + p { margin-top: 12px; }
+@media (min-width: 960px) { .hero { grid-template-columns: 1fr auto; } }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero .actions, section > .actions, .lost .actions { margin-top: 24px; }
+.actions a { padding: 4px 12px; border: 1px solid var(--white); text-decoration: none; }
+
+/* ---- Screens ---- */
+.tabs { display: none; }
+.js .tabs { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; margin-bottom: 16px; }
+.tabs button { font: inherit; text-align: left; border: 0; padding: 4px 12px; cursor: pointer; }
+.tabs button:not([aria-selected="true"], :hover, :focus-visible) { background: none; color: var(--white); }
+.js .screens figure:not(.is-on) { display: none; }
+.screens figure + figure { margin-top: 32px; }
+.js .screens figure { margin-top: 0; }
+figure a, .shot { display: block; border: 1px solid var(--dim); }
+figure a:hover, figure a:focus-visible, .shot:hover, .shot:focus-visible { border-color: var(--white); }
+figure img, .shot img { display: block; width: 100%; height: auto; }
+figure img { aspect-ratio: 1890 / 1000; object-fit: cover; object-position: top; }
+figcaption { margin-top: 12px; max-width: 70ch; }
+.shot { margin-top: 24px; }
+
+/* ---- Lists and tables ---- */
+.list { display: grid; gap: 16px; }
+.list > div { display: grid; gap: 0 48px; }
+.list dt { color: var(--white); }
+.list dd { max-width: 70ch; }
+* + .list, * + .names, * + table { margin-top: 24px; }
+h2 + .list { margin-top: 0; }
+.names { columns: 17ch 4; column-gap: 24px; }
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: normal; text-align: left; color: var(--grey); border-bottom: 1px solid var(--dim); }
+th, td { padding: 4px 24px 4px 0; vertical-align: top; }
+td:first-child { color: var(--white); white-space: nowrap; }
+.code { margin-top: 16px; padding: 12px; border: 1px solid var(--dim); overflow-x: auto; font: inherit; color: var(--white); }
+.code code { font: inherit; }
+@media (min-width: 761px) {
+  .list > div { grid-template-columns: 208px 1fr; }
+  td:nth-child(n+3) { white-space: nowrap; }
+}
+
+@media (max-width: 760px) {
+  .js .tabs { grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); }
+  .tabs button { padding: 8px 6px; }
+  .actions a { padding: 8px 10px; }
+  /* each row of a table becomes a short block, its headings dropped */
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, td { display: block; }
+  tr + tr { margin-top: 16px; }
+  td { padding: 0; }
+  td:nth-child(n+3) { display: inline; }
+  td:nth-child(3)::after { content: ", "; }
+}
+@media (max-width: 350px) {
+  .top ul { margin-inline: calc(-1 * var(--gutter)); }
+  .top nav a { padding-inline: 3px; }
+}
+
+/* ---- Full-size pictures ---- */
+.viewer { margin: auto; padding: 0; border: 2px solid var(--white); background: var(--black); color: var(--white); width: fit-content; max-width: calc(100vw - 32px); }
+.viewer::backdrop { background: rgb(0 0 0 / .85); }
+.viewer form { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-left: 12px; background: var(--on); }
+.viewer button { flex: none; align-self: stretch; font: inherit; color: var(--white); background: var(--black); border: 0; padding: 8px 16px; cursor: pointer; }
+.viewer button:focus-visible { outline-offset: -4px; }
+.viewer img { display: block; max-width: 100%; height: auto; max-height: calc(100svh - 90px); }
+
+/* ---- Not found ---- */
+.lost { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: end; }
+.lost > :last-child { flex: 1 1 300px; }
+.lost .computer { --c: min((100vw - 2 * var(--gutter)) / 92, 4px); }
+.lost h1 { margin-bottom: 8px; }

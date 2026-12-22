@@ -1,0 +1,36 @@
+{{- $p := site.Params -}}
+{{- $title := cond .IsHome $p.seoTitle (printf "%s | %s" .Title site.Title) -}}
+{{- $description := .Description | default $p.description -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:image" content="{{ "images/sharing.png" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An old computer with the {{ site.Title }} symbol on its screen, drawn in typed characters">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/ibm-vga-9x16.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-cga-8x8.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- with resources.Get "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- if .IsHome }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "SoftwareApplication" "name" site.Title "applicationCategory" "SecurityApplication" "operatingSystem" "Linux" "description" $description "url" site.BaseURL "publisher" (dict "@type" "Organization" "name" "Security Buffor" "url" $p.home) }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end }}

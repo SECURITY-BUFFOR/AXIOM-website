@@ -1,0 +1,11 @@
+# The first one is shown when the page opens. image: a file in assets/images/screens/
+- { label: Findings, image: 03-finding-editor.png, alt: "Finding editor for an SQL injection with CVSS score, CWE and a split Markdown editor", text: "Structured fields, a CVSS score and a split Markdown editor. Findings sort by severity as you write." }
+- { label: Review, image: 04-comments.png, alt: "Comment thread with a reviewer's reply beside a finding", text: "Reviewers comment on the exact words, mention teammates and resolve threads before the report goes out." }
+- { label: Notes, image: 05-notes.png, alt: "Project notes with a note tree, a checklist and a daily log", text: "Recon, checklists and the daily log stay next to the report." }
+- { label: Templates, image: 07-finding-templates.png, alt: "List of finding templates with risk, language and tags", text: "Start a finding from a reviewed template, in the language the customer needs." }
+- { label: Projects, image: 02-projects.png, alt: "Projects list with three engagements, their tags and members", text: "Active, finished and archived projects, searchable by name, tag and member." }
+- { label: Team, image: 06-team.png, alt: "Project overview with members and their lead, pentester and reviewer roles", text: "Each project has its own leads, pentesters and reviewers. Only members can open it." }
+- { label: Designs, image: 08-designs.png, alt: "List of web, network, retest and Polish report designs", text: "One design per report type and language." }
+- { label: Designer, image: 09-report-designer.png, alt: "PDF designer with the HTML template beside a live preview of the report cover", text: "Edit the HTML and CSS of a design and watch the PDF change next to it." }
+- { label: Publish, image: 10-publish.png, alt: "Publish page listing open review items beside the rendered PDF", text: "Open comments and unfinished text are listed before you download the PDF." }
+- { label: Sign-in, image: 01-sign-in.png, alt: "Sign-in screen with username and password fields", text: "Local accounts, or single sign-on through your identity provider." }
