@@ -61,13 +61,13 @@ deploy/install.sh --host axiom.example.com'''
   text = 'The Security Buffor report design, in Polish, on A4: cover, cover letter, contacts, management summary with a findings chart, finding cards, remediation plan and severity appendix. Import the archive under Designs and change it to suit you.'
   [sections.image]
     file = 'images/report.png'
-    alt = 'Three pages of the report: cover, results summary with a severity chart, and a finding'
+    alt = 'Three pages of the report: black cover with the typed computer, results summary with a severity chart, and the severity levels'
   [[sections.links]]
     label = 'Download the design'
-    url = '/downloads/design-security-buffor-monoblood.tar.gz'
+    url = '/downloads/design-security-buffor.tar.gz'
   [[sections.links]]
     label = 'Open the example PDF'
-    url = '/examples/designs/security-buffor-monoblood-report.pdf'
+    url = '/examples/designs/security-buffor-report.pdf'
 
 [[sections]]
   id = 'plugins'

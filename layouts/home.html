@@ -55,8 +55,8 @@
   {{- with .image }}
   {{- $alt := .alt }}
   {{- with resources.Get .file }}
-  {{- $small := .Resize "720x webp q82" }}{{ $large := .Resize (printf "%dx webp q86" .Width) }}
-  <a class="shot" href="{{ $large.RelPermalink }}" data-view><img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} {{ .Width }}w" sizes="(min-width: 1032px) 936px, 94vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy"></a>
+  {{- $small := .Resize "720x webp q82" }}{{ $medium := .Resize "1280x webp q84" }}{{ $large := .Resize (printf "%dx webp q86" .Width) }}
+  <a class="shot" href="{{ $large.RelPermalink }}" data-view><img src="{{ $medium.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $medium.RelPermalink }} 1280w, {{ $large.RelPermalink }} {{ .Width }}w" sizes="(min-width: 1032px) 936px, 94vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy"></a>
   {{- end }}
   {{- end }}
   {{- with .rows }}
