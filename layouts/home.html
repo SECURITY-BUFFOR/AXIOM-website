@@ -23,8 +23,8 @@
   {{- range $i, $s := hugo.Data.screens }}
   {{- with resources.Get (printf "images/screens/%s" .image) }}
   <figure id="screen-{{ $i }}" role="tabpanel" aria-labelledby="tab-{{ $i }}"{{ if not $i }} class="is-on"{{ end }}>
-    {{- $small := .Resize "720x webp q82" }}{{ $large := .Resize (printf "%dx webp q86" .Width) }}
-    <a href="{{ $large.RelPermalink }}" data-view><img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $large.RelPermalink }} {{ .Width }}w" sizes="(min-width: 1032px) 936px, 94vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $s.alt }}"{{ if $i }} loading="lazy"{{ end }}></a>
+    {{- $small := .Resize "720x webp q82" }}{{ $medium := .Resize "1280x webp q84" }}{{ $large := .Resize (printf "%dx webp q86" .Width) }}
+    <a href="{{ $large.RelPermalink }}" data-view><img src="{{ $medium.RelPermalink }}" srcset="{{ $small.RelPermalink }} 720w, {{ $medium.RelPermalink }} 1280w, {{ $large.RelPermalink }} {{ .Width }}w" sizes="(min-width: 1032px) 936px, 94vw" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $s.alt }}"{{ if $i }} loading="lazy"{{ end }}></a>
     <figcaption>{{ $s.text }}</figcaption>
   </figure>
   {{- end }}

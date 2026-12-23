@@ -134,7 +134,7 @@ section > * + p { margin-top: 16px; }
 figure a, .shot { display: block; border: 1px solid var(--dim); }
 figure a:hover, figure a:focus-visible, .shot:hover, .shot:focus-visible { border-color: var(--white); }
 figure img, .shot img { display: block; width: 100%; height: auto; }
-figure img { aspect-ratio: 1890 / 1000; object-fit: cover; object-position: top; }
+figure img { aspect-ratio: 1280 / 711; object-fit: cover; object-position: top; }
 figcaption { margin-top: 12px; max-width: 70ch; }
 .shot { margin-top: 24px; }
 
