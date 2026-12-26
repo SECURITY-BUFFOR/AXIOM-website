@@ -1,0 +1,31 @@
+{{- /* The Security Buffor computer, typed one character per pixel, with this product's
+       symbol on its screen. Edit them in assets/art/.
+       computer.txt: @ white  # grey  + shadow  * light  ~ screen
+       symbol.txt is half-size; its letters a to z are the order it is drawn in.
+       Pass true for a lit screen, false for a dark one. */ -}}
+{{- $on := . -}}
+{{- $class := dict "@" "w" "#" "g" "+" "d" "*" "r" "~" "s" -}}
+<div class="computer{{ if not $on }} is-off{{ end }}" role="img" aria-label="An old desktop computer with {{ if $on }}the {{ site.Title }} symbol on its screen{{ else }}its screen off{{ end }}, drawn in typed characters">
+<pre class="art" aria-hidden="true">
+{{- range $y, $line := split (strings.TrimRight "\n" (resources.Get "art/computer.txt").Content) "\n" -}}
+  {{- if $y }}{{ "\n" }}{{ end -}}
+  {{- range findRE `@+|#+|\++|\*+|~+| +` $line -}}
+    {{- $c := substr . 0 1 -}}
+    {{- if eq $c " " }}{{ . }}
+    {{- else if eq $c "~" }}<i class="s" style="--d:{{ math.Abs (sub $y 27) }}">{{ strings.Repeat (len .) " " }}</i>
+    {{- else }}<i class="{{ index $class $c }}">{{ . }}</i>{{ end -}}
+  {{- end -}}
+{{- end -}}
+</pre>
+{{- if $on }}
+{{- $at := dict }}{{ range $i, $c := split "abcdefghijklmnopqrstuvwxyz" "" }}{{ $at = merge $at (dict $c $i) }}{{ end }}
+<pre class="symbol" aria-hidden="true">
+{{- range $y, $line := split (strings.TrimRight "\n" (resources.Get "art/symbol.txt").Content) "\n" -}}
+  {{- if $y }}{{ "\n" }}{{ end -}}
+  {{- range split $line "" -}}
+    {{- if eq . " " }}{{ . }}{{ else }}<i style="--i:{{ index $at . }}">#</i>{{ end -}}
+  {{- end -}}
+{{- end -}}
+</pre>
+{{- end }}
+</div>

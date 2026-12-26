@@ -1,0 +1,17 @@
+{{- /* Large lettering: every pixel of every letter is a typed #.
+       Pass the text. Decorative, so put the real text next to it for screen readers. */ -}}
+<span class="typed" aria-hidden="true">
+{{- range split (upper .) " " -}}
+  {{- $letters := split . "" -}}
+<pre>
+  {{- range $row := seq 0 7 -}}
+    {{- if $row }}{{ "\n" }}{{ end -}}
+    {{- range $letters -}}
+      {{- $glyph := index hugo.Data.glyphs . -}}
+      {{- if not $glyph }}{{ errorf "No large letter for %q. Add it to data/glyphs.json." . }}{{ end -}}
+      {{- index $glyph $row -}}
+    {{- end -}}
+  {{- end -}}
+</pre>
+{{- end -}}
+</span>

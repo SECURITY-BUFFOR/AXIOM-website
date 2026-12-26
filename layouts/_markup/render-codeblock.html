@@ -1,0 +1,1 @@
+<div class="docs-code"{{ with .Type }} data-language="{{ . }}"{{ end }}>{{ if transform.CanHighlight .Type }}{{ (transform.HighlightCodeBlock .).Wrapped }}{{ else }}<pre tabindex="0"><code>{{ .Inner }}</code></pre>{{ end }}</div>

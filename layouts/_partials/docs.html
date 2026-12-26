@@ -1,0 +1,59 @@
+{{- $root := site.GetPage "/docs" -}}
+{{- $all := sort (union (slice $root) (where site.RegularPages "Section" "docs")) "Weight" -}}
+{{- $here := . -}}
+<div class="docs">
+  <nav class="docs-nav" aria-label="Documentation">
+    <button type="button" class="docs-open" aria-expanded="false" aria-controls="docs-pages">All pages</button>
+    <div class="docs-search" role="search" data-index="{{ partialCached "docs-index.html" $root }}">
+      <label class="sr" for="docs-find">Search the documentation</label>
+      <input id="docs-find" type="search" placeholder="Search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-found" aria-autocomplete="list">
+      <kbd aria-hidden="true">/</kbd>
+      <div id="docs-found" role="listbox" aria-label="Results" hidden></div>
+      <p class="sr" role="status"></p>
+    </div>
+    <ul id="docs-pages">
+      <li><a href="{{ $root.RelPermalink }}"{{ if eq $here $root }} aria-current="page"{{ end }}>{{ $root.LinkTitle }}</a></li>
+      {{- range sort $root.Pages "Weight" }}
+      {{- if .IsSection }}
+      <li>
+        <details{{ if $here.IsDescendant . }} open{{ end }}>
+          <summary>{{ .Title }}</summary>
+          <ul>
+            {{- range sort .RegularPages "Weight" }}
+            <li><a href="{{ .RelPermalink }}"{{ if eq $here . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+            {{- end }}
+          </ul>
+        </details>
+      </li>
+      {{- else }}
+      <li><a href="{{ .RelPermalink }}"{{ if eq $here . }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </nav>
+  <article>
+    {{- with .Parent }}{{ if ne . $root }}{{ if .IsSection }}{{ if not .IsHome }}
+    <p class="docs-group">{{ .Title }}</p>
+    {{- end }}{{ end }}{{ end }}{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{- $at := -1 }}{{ range $i, $p := $all }}{{ if eq $p $here }}{{ $at = $i }}{{ end }}{{ end }}
+    <nav class="docs-pager" aria-label="Previous and next page">
+      {{- if gt $at 0 }}{{ with index $all (sub $at 1) }}
+      <a rel="prev" href="{{ .RelPermalink }}"><span>Previous</span>{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+      {{- if lt (add $at 1) (len $all) }}{{ with index $all (add $at 1) }}
+      <a rel="next" href="{{ .RelPermalink }}"><span>Next</span>{{ .LinkTitle }}</a>
+      {{- end }}{{ end }}
+    </nav>
+  </article>
+  {{- if gt (len (findRE `<li>` .TableOfContents)) 1 }}
+  <aside class="docs-toc" aria-labelledby="docs-toc">
+    <h2 id="docs-toc">On this page</h2>
+    {{ .TableOfContents }}
+  </aside>
+  {{- end }}
+</div>
+{{- with resources.Get "js/docs.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="lost">
+  {{ partial "computer.html" false }}
+  <div>
+    <h1>Page not found</h1>
+    <p>Nothing is at this address. It may have moved, or the link may be wrong.</p>
+    <p class="actions"><a href="{{ "/" | relURL }}">Go to the {{ site.Title }} page</a></p>
+  </div>
+</div>
+{{ end }}

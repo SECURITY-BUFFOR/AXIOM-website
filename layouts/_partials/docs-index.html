@@ -1,0 +1,13 @@
+{{- /* What the search looks through: one entry for each page. Loaded when somebody searches. */ -}}
+{{- $entries := slice -}}
+{{- range sort (union (slice .) (where site.RegularPages "Section" "docs")) "Weight" -}}
+  {{- $heads := slice -}}
+  {{- range findRESubmatch `(?s)<h[23] id="([^"]+)">(.*?)<a class="docs-anchor"` .Content -}}
+    {{- $heads = $heads | append (dict "id" (index . 1) "text" (index . 2 | plainify | htmlUnescape | strings.TrimSpace)) -}}
+  {{- end -}}
+  {{- $group := "" -}}
+  {{- with .Parent }}{{ if ne .RelPermalink "/docs/" }}{{ if not .IsHome }}{{ $group = .Title }}{{ end }}{{ end }}{{ end -}}
+  {{- $text := replaceRE `<a class="docs-anchor"[^>]*>#</a>` "" .Content | plainify | htmlUnescape -}}
+  {{- $entries = $entries | append (dict "url" .RelPermalink "title" .Title "group" $group "heads" $heads "text" (replaceRE `\s+` " " $text)) -}}
+{{- end -}}
+{{- (resources.FromString "docs/search.json" ($entries | jsonify) | fingerprint).RelPermalink -}}

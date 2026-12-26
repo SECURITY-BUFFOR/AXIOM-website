@@ -1,0 +1,113 @@
+/* The documentation. Everything else comes from site.css. */
+.is-docs { --page: 1240px; }
+.docs { display: grid; gap: 24px 48px; }
+.docs-nav { min-width: 0; }
+.docs-nav a, .docs-nav summary { display: block; padding: 4px 12px; text-decoration: none; color: var(--grey); cursor: pointer; }
+.docs-nav summary { color: var(--white); list-style: none; }
+.docs-nav summary::-webkit-details-marker { display: none; }
+.docs-nav summary::before { content: "+"; display: inline-block; width: 18px; color: var(--dim); }
+.docs-nav details[open] > summary::before { content: "-"; }
+.docs-nav details a { padding-left: 30px; }
+.docs-nav #docs-pages > li > a { color: var(--white); }
+.docs-nav :is(a, summary):is(:hover, :focus-visible), .docs-nav a[aria-current] { background: var(--on); color: var(--white); }
+.docs-nav #docs-pages > li + li { margin-top: 4px; }
+.docs-open { display: none; }
+
+/* ---- Search ---- */
+.docs-search { position: relative; margin-bottom: 16px; }
+.docs-search input {
+  width: 100%; font: inherit; color: var(--white); background: var(--black);
+  border: 1px solid var(--dim); border-radius: 0; padding: 7px 36px 7px 11px; appearance: none;
+}
+.docs-search input::placeholder { color: var(--grey); opacity: 1; }
+.docs-search input:focus { border-color: var(--white); outline: 1px solid var(--white); }
+.docs-search input::-webkit-search-cancel-button { display: none; }
+.docs-search kbd { position: absolute; top: 8px; right: 12px; font: inherit; color: var(--dim); pointer-events: none; }
+html:not(.js) .docs-search { display: none; }
+#docs-found {
+  position: absolute; z-index: 3; top: calc(100% + 4px); left: 0; width: min(560px, 100vw - 2 * var(--gutter));
+  max-height: min(70vh, 560px); overflow-y: auto; background: var(--black); border: 1px solid var(--white);
+}
+#docs-found a { display: block; padding: 8px 12px; color: var(--grey); }
+#docs-found a + a { border-top: 1px solid #333; }
+#docs-found b { display: block; }
+#docs-found span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#docs-found a[aria-selected="true"], #docs-found a:hover { background: var(--on); color: var(--white); }
+#docs-found mark { background: none; color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+#docs-found p { padding: 8px 12px; }
+
+/* ---- Text ---- */
+.docs article { min-width: 0; max-width: 720px; }
+.docs-group { color: var(--dim); }
+.docs article > h1 { margin-bottom: 24px; }
+.docs article > * + * { margin-top: 16px; }
+.docs article h2 { margin-top: 48px; padding: 4px 12px; background: var(--on); }
+.docs article h3 { margin-top: 32px; padding-bottom: 4px; border-bottom: 1px solid var(--dim); }
+.docs article h4 { margin-top: 24px; font-weight: normal; color: var(--white); }
+.docs-anchor { margin-left: 9px; color: var(--grey); text-decoration: none; opacity: 0; }
+:is(h2, h3, h4):hover > .docs-anchor, .docs-anchor:focus-visible { opacity: 1; }
+.docs article :is(ul, ol) { padding-left: 27px; }
+.docs article ul { list-style: "- "; padding-left: 18px; }
+.docs article li + li { margin-top: 4px; }
+.docs article li > :is(p, ul, ol, div) + *, .docs article li > * + :is(p, ul, ol, div) { margin-top: 12px; }
+.docs article :not(pre) > code { font: inherit; color: var(--white); background: #262626; padding: 1px 4px; overflow-wrap: anywhere; }
+.docs article a > code { text-decoration: inherit; }
+.docs-code { position: relative; }
+.docs-code pre { font: inherit; color: var(--white); padding: 12px; border: 1px solid var(--dim); overflow-x: auto; }
+.docs-code code { font: inherit; }
+.docs-code :is(.c, .c1, .cm, .cp, .ch) { color: var(--grey); }
+.docs-copy { position: absolute; top: 1px; right: 1px; font: inherit; padding: 4px 9px; border: 0; background: #262626; color: var(--white); cursor: pointer; opacity: 0; }
+.docs-code:hover .docs-copy, .docs-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .docs-search kbd { display: none; } .docs-copy { opacity: 1; } .docs-code pre { padding-right: 60px; } }
+.docs-note { padding: 12px; border: 1px solid var(--white); }
+.docs-note-title { color: var(--white); }
+.docs-note > * + * { margin-top: 4px; }
+blockquote { margin-left: 0; padding-left: 16px; border-left: 2px solid var(--dim); }
+
+/* site.css turns tables into blocks on small screens. Here they scroll instead. */
+.docs-table { overflow-x: auto; }
+.docs-table table { display: table; margin-top: 0; }
+.docs-table td:first-child { white-space: normal; }
+.docs-table td:first-child > code:only-child { overflow-wrap: normal; }
+.docs-table thead td { border-bottom: 1px solid var(--dim); }
+.docs-table thead { display: table-header-group; position: static; width: auto; height: auto; clip-path: none; }
+.docs-table tbody { display: table-row-group; }
+.docs-table tr { display: table-row; }
+.docs-table :is(td, td:nth-child(n+3)) { display: table-cell; white-space: normal; }
+.docs-table td:nth-child(3)::after { content: none; }
+.docs-table :is(th, td, td:nth-child(n+3)) { padding: 6px 24px 6px 0; min-width: 100px; }
+.docs-table :is(th, td):last-child { padding-right: 0; }
+.docs-table tr + tr td, .docs-table tbody:first-child tr:first-child td { border-top: 1px solid #333; }
+.docs-table tbody tr:last-child td { border-bottom: 1px solid #333; }
+
+/* ---- Contents of the page, previous and next ---- */
+.docs-toc ul { padding-left: 0; }
+.docs-toc ul ul { padding-left: 18px; }
+.docs-toc h2 { color: var(--dim); margin-bottom: 8px; }
+.docs-toc a { display: block; padding: 2px 6px; color: var(--grey); text-decoration: none; }
+.docs-toc a:is(:hover, :focus-visible) { color: var(--white); }
+.docs-toc a.is-here { color: var(--white); text-decoration: underline; text-decoration-color: currentcolor; }
+.docs article > .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 64px; }
+.docs-pager a { padding: 8px 12px; border: 1px solid var(--dim); text-decoration: none; }
+.docs-pager a[rel="next"] { grid-column: 2; text-align: right; }
+.docs-pager span { display: block; color: var(--grey); }
+.docs-pager a:is(:hover, :focus-visible) span { color: var(--white); }
+
+@media (min-width: 900px) {
+  .docs { grid-template-columns: 252px minmax(0, 1fr); }
+  .docs-nav { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); }
+  #docs-pages { max-height: calc(100vh - 160px); overflow-y: auto; scrollbar-width: thin; }
+  .docs-toc { display: none; }
+}
+@media (min-width: 1200px) {
+  .docs { grid-template-columns: 252px minmax(0, 1fr) 208px; }
+  .docs-toc { display: block; position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; scrollbar-width: thin; }
+}
+@media (max-width: 899px) {
+  .docs-search kbd { display: none; }
+  .docs-toc { display: none; }
+  .js .docs-open { display: block; width: 100%; font: inherit; text-align: left; padding: 8px 12px; margin-bottom: 8px; border: 1px solid var(--dim); background: var(--black); color: var(--white); cursor: pointer; }
+  .js .docs-open[aria-expanded="false"] ~ #docs-pages { display: none; }
+  .docs-nav a, .docs-nav summary { padding-block: 8px; }
+}
+@media (max-width: 480px) { .docs article > .docs-pager { grid-template-columns: 1fr; } .docs-pager a[rel="next"] { grid-column: 1; } }
