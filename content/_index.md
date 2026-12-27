@@ -43,11 +43,11 @@ text = 'AXIOM is for security teams who want their findings, evidence and custom
 [[sections]]
   id = 'install'
   title = 'Install'
-  text = 'You need a Linux host with Docker and the Compose plugin, 2 CPU cores and 4 GB of RAM.'
+  text = 'You need a Linux host with 2 CPU cores, 4 GB of RAM and Docker 25 or newer. The script checks Docker first and offers to install it.'
   code = '''
 git clone https://github.com/SECURITY-BUFFOR/AXIOM.git axiom && cd axiom
-deploy/install.sh --host axiom.example.com'''
-  note = 'The script asks for the first admin account, builds the images and starts everything. Put a TLS reverse proxy in front of it.'
+deploy/install.sh --proxy'''
+  note = 'It asks for the name of your server and the first admin account, builds the images and starts everything, with an HTTPS proxy in front.'
   [[sections.links]]
     label = 'Install guide'
     url = '/docs/setup/installation/'

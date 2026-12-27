@@ -10,7 +10,8 @@ reaches `axiom`), PostgreSQL and Redis.
 
 ## Requirements
 
-* Linux host with Docker Engine and the Compose v2 plugin, 2 CPU cores and 4 GB RAM or more.
+* Linux host with 2 CPU cores and 4 GB RAM or more.
+* Docker 25 or newer with its Compose and buildx plugins, see [Docker](#docker).
 * A host name for the instance and a TLS reverse proxy: the one that comes with AXIOM
   ([HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-axiom)) or your own (Caddy, nginx, Traefik…).
 
@@ -18,13 +19,13 @@ reaches `axiom`), PostgreSQL and Redis.
 
 ```sh
 git clone https://github.com/SECURITY-BUFFOR/AXIOM.git axiom && cd axiom
-deploy/install.sh --host axiom.example.com --proxy   # without --proxy, use your own reverse proxy
+deploy/install.sh --proxy   # without --proxy, use your own reverse proxy
 ```
 
 The installer
 
-1. asks for the first superuser (name and password, entered twice), or reads `AXIOM_ADMIN` and
-   `AXIOM_PASSWORD` from the environment;
+1. asks for the name under which people open AXIOM (or takes it from `--host axiom.your-company.com`) and for the first
+   superuser (name and password, entered twice), or reads `AXIOM_ADMIN` and `AXIOM_PASSWORD` from the environment;
 2. writes `deploy/.env` (database and Redis passwords, published port) and `deploy/app.env` with
    fresh `SECRET_KEY`, `ENCRYPTION_KEYS`, `DEFAULT_ENCRYPTION_KEY_ID`, `BACKUP_KEY` and the
    service addresses (`DATABASE_URL`, `REDIS_URL`, `PDF_SIDECAR_URL`; change them there to use
@@ -44,6 +45,27 @@ default is `axiom`.
 
 **Back up `deploy/app.env` separately.** Without `ENCRYPTION_KEYS` the data cannot be decrypted;
 without `BACKUP_KEY` backups cannot be restored.
+
+## Docker
+
+The packages of Debian and Ubuntu are often too old or lack a plugin. Debian 12, for example, has Docker 20.10 without
+`buildx`. The installer checks this before it does anything. When you run it as root, it offers to install Docker's own
+packages in place of them. You can do that yourself, too:
+
+```sh
+curl -fsSL https://get.docker.com | sudo sh
+```
+
+Containers that run on the machine stop meanwhile. Images and volumes stay.
+
+## The name
+
+Every computer that opens AXIOM has to find the server under its name. Add the name to your DNS. To try AXIOM out, a line
+in the hosts file of your computer is enough (`/etc/hosts`, or `C:\Windows\System32\drivers\etc\hosts`):
+
+```text
+192.0.2.10 axiom.your-company.com
+```
 
 ## Optional services
 

@@ -7,7 +7,7 @@ description = "The HTTPS proxy that comes with AXIOM, or your own reverse proxy.
 ## The proxy that comes with AXIOM
 
 ```sh
-deploy/install.sh --host axiom.example.com --proxy
+deploy/install.sh --proxy
 ```
 
 This also sets up [Caddy](https://caddyserver.com) in front of AXIOM, from the folder
