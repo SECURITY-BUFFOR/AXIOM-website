@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section>
+  <h1>{{ .Title }}</h1>
+  <p class="bright">{{ .Params.lead }}</p>
+  <p>{{ .Params.text }}</p>
+</section>
+
+{{ partial "sections.html" . }}
+
+{{ partial "viewer.html" . }}
+{{ end }}

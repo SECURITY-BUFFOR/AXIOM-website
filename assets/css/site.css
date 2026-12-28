@@ -110,6 +110,7 @@ a:hover, a:focus-visible, [aria-selected="true"], button:hover, button:focus-vis
 main { width: min(var(--page), 100% - 2 * var(--gutter)); margin-inline: auto; padding-block: 24px 80px; }
 section + section { margin-top: 64px; }
 section > h2 { padding: 4px 12px; background: var(--on); margin-bottom: 24px; }
+section > h1 { margin-bottom: 24px; }
 section > p { max-width: 70ch; }
 section > * + p { margin-top: 16px; }
 
@@ -120,7 +121,7 @@ section > * + p { margin-top: 16px; }
 .hero p + p { margin-top: 12px; }
 @media (min-width: 960px) { .hero { grid-template-columns: 1fr auto; } }
 
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions { max-width: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .hero .actions, section > .actions, .lost .actions { margin-top: 24px; }
 .actions a { padding: 4px 12px; border: 1px solid var(--white); text-decoration: none; }
 

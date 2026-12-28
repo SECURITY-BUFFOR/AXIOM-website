@@ -1,0 +1,7 @@
+<dialog class="viewer" aria-labelledby="viewer-title">
+  <form method="dialog"><p id="viewer-title"></p><button>Close</button></form>
+  <img alt="">
+</dialog>
+{{- with resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

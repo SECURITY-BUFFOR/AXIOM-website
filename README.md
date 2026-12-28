@@ -12,13 +12,17 @@ hugo --gc --minify && node --test tests/       # build and check
 |---|---|
 | All text, buttons and sections | `content/_index.md` |
 | Screenshots, their order and captions | `data/screens.yaml`, images in `assets/images/screens/` |
+| Page with the report designs | `content/designs.md`, pictures in `assets/images/designs/` |
 | Menu, page title, description | `hugo.toml` |
 | Documentation | `content/docs/`, one Markdown file for each page. `weight` is its place in the menu |
 | Layout and search of the documentation | `layouts/_partials/docs.html`, `assets/css/docs.css`, `assets/js/docs.js` |
 | The computer and the symbol on its screen | `assets/art/*.txt` |
 | Colour | `--on` at the top of `assets/css/site.css` |
 
-The report design offered for download is in `static/downloads/`, its example PDF in `static/examples/`.
+The designs offered for download and their example PDFs are in `static/designs/`; the Polish one keeps its first address in
+`static/downloads/` and `static/examples/`. The files are exports from AXIOM. The English ones have their sources in the repositories:
+`designs/security-buffor-report/` in AXIOM and `crates/siphon-core/src/axiom/design/` in SIPHON. After a change there, replace
+the archive, the PDF and the picture here.
 
 The look, fonts and letters are shared with [securitybuffor.com](https://securitybuffor.com).
 

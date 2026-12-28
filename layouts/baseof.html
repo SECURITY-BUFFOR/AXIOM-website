@@ -14,7 +14,7 @@
   <nav aria-label="Main">
     <ul>
       {{- range site.Menus.main }}
-      <li><a href="{{ .URL | relURL }}"{{ if and (eq $.Section "docs") (eq .URL "/docs/") }} aria-current="{{ if eq $.RelPermalink "/docs/" }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+      <li><a href="{{ .URL | relURL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ else if and (eq $.Section "docs") (eq .URL "/docs/") }} aria-current="true"{{ end }}>{{ .Name }}</a></li>
       {{- end }}
     </ul>
   </nav>

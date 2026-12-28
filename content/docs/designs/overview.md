@@ -8,12 +8,13 @@ A design defines the fields of reports and findings and how the PDF looks. Desig
 under **Designs** (designer permission) and exported/imported as `.tar.gz` archives in the same
 format as SysReptor (`projecttypes/v2`; `v1` imports too).
 
-Start from the shipped **AXIOM Standard Report** (`axiom seed`; sources in
-`designs/axiom-standard/`) and duplicate it.
+Start from the shipped **Security Buffor Penetration Test Report** and duplicate it. A new installation has it already;
+in an older one `axiom seed` adds it. Its sources are in `designs/security-buffor-report/`. The name and the website of your company are
+fields in the section *Meta*: change their defaults in the design, and every new report has them.
 
 ## Fields
 
-* **Report fields** belong to sections (Management Summary, Scope, …); each section is edited on
+* **Report fields** belong to sections (Executive Summary, Appendix, …); each section is edited on
   its own page in the project.
 * **Finding fields** apply to every finding. `title` is required; `cvss` gives severity and
   sorting.
@@ -24,8 +25,7 @@ Start from the shipped **AXIOM Standard Report** (`axiom seed`; sources in
 * **Default notes** are copied into every new project's notebook (they can be imported from a
   notes export with *Import default notes*).
 
-## A design to begin with
+## More designs
 
-The [Security Buffor design](/downloads/design-security-buffor.tar.gz) is a complete one: cover, table of contents, summary for
-managers, findings and appendix. Import it under **Designs → Import** and look at the
-[report it makes](/examples/designs/security-buffor-report.pdf).
+[Report designs](/designs/) has designs to download, each with an example PDF: the shipped one in English and in Polish, and
+one for phishing campaigns run with [SIPHON](https://siphon.securitybuffor.com/). Import the file under **Designs → Import**.

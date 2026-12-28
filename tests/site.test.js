@@ -3,11 +3,12 @@ const { test } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
+const zlib = require("node:zlib");
 
 const root = path.join(__dirname, "..", "public");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 const docs = fs.readdirSync(path.join(root, "docs"), { recursive: true }).filter((p) => p.endsWith("index.html")).map((p) => `docs/${p}`);
-const pages = ["index.html", "404.html", ...docs];
+const pages = ["index.html", "404.html", "designs/index.html", ...docs];
 
 test("every internal link, anchor and asset exists", () => {
   for (const p of pages) {
@@ -31,6 +32,26 @@ test("every screenshot is on the page with a tab, a description and a caption", 
   assert.equal((html.match(/role="?tab"?[\s>]/g) || []).length, shots);
   assert.equal((html.match(/<figcaption>[^<]+/g) || []).length, shots);
   assert.doesNotMatch(html, /alt=(""|\s|>)[^>]*srcset|srcset[^>]*alt=(""|\s|>)/);
+});
+
+test("every design can be seen, opened as a PDF and downloaded as an archive that AXIOM imports", () => {
+  const sections = read("designs/index.html").match(/<section[\s>].*?<\/section>/gs).filter((html) => html.includes(".tar.gz"));
+  assert.equal(sections.length, 3);
+  for (const html of sections) {
+    assert.match(html, /<img [^>]*alt="[^"]+"/);
+    assert.equal(read(html.match(/href="?([^"\s>]+\.pdf)/)[1]).slice(0, 5), "%PDF-");
+    const tar = zlib.gunzipSync(fs.readFileSync(path.join(root, html.match(/href="?([^"\s>]+\.tar\.gz)/)[1])));
+    assert.match(tar.toString("utf8", 0, 100), /^[\w-]+\.json\0/);
+    assert.equal(JSON.parse(tar.subarray(512, 512 + parseInt(tar.toString("utf8", 124, 135), 8))).format, "projecttypes/v2");
+  }
+});
+
+test("the menu marks the page that is open", () => {
+  for (const [p, url] of [["designs/index.html", "/designs/"], ["docs/index.html", "/docs/"]]) {
+    const marked = read(p).match(/<nav aria-label="?Main"?>.*?<\/nav>/s)[0].match(/<a [^>]*aria-current[^>]*>/g);
+    assert.equal(marked.length, 1);
+    assert.match(marked[0], new RegExp(`href="?${url}["\\s]`));
+  }
 });
 
 test("links back to securitybuffor.com and to the source", () => {

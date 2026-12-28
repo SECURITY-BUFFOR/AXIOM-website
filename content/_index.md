@@ -54,17 +54,17 @@ deploy/install.sh --proxy'''
 
 [[sections]]
   id = 'report'
-  title = 'Report design to start from'
-  text = 'The Security Buffor report design, in Polish, on A4: cover, cover letter, contacts, management summary with a findings chart, finding cards, remediation plan and severity appendix. Import the archive under Designs and change it to suit you.'
+  title = 'A report from the first day'
+  text = 'AXIOM comes with a finished design in English: cover, document control, executive summary, results with a severity chart, a page for each finding, remediation plan and appendix. Put your name on it, or change all of it. There is a design for phishing campaigns, too.'
   [sections.image]
-    file = 'images/report.png'
-    alt = 'Three pages of the report: black cover with the typed computer, results summary with a severity chart, and the severity levels'
-  [[sections.links]]
-    label = 'Download the design'
-    url = '/downloads/design-security-buffor.tar.gz'
+    file = 'images/designs/penetration-test-report.png'
+    alt = 'Three pages of the report: black cover with the typed computer, results with a severity chart, and a finding with its CVSS score'
   [[sections.links]]
     label = 'Open the example PDF'
-    url = '/examples/designs/security-buffor-report.pdf'
+    url = '/designs/security-buffor-penetration-test-report.pdf'
+  [[sections.links]]
+    label = 'All designs'
+    url = '/designs/'
 
 [[sections]]
   id = 'plugins'
