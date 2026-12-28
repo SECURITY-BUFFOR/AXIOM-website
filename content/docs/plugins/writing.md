@@ -4,9 +4,9 @@ weight = 240
 description = "The manifest, the frontend, and the three kinds of plugins."
 +++
 
-A plugin is a directory with a `plugin.toml` manifest, found through `PLUGIN_DIRS` and switched
-on through the `ENABLED_PLUGINS` setting (names or ids, environment or settings page; restart to
-apply). `axiom plugin list|enable|disable|secret|new` manages them from the command line.
+A plugin is a directory with a `plugin.toml` manifest, found through `PLUGIN_DIRS` (in Docker:
+the folder `plugins` of AXIOM) and [switched on](/docs/plugins/installing/) through the `ENABLED_PLUGINS` setting (names or ids,
+environment or settings page; restart to apply). `axiom plugin list|enable|disable|secret|new` manages them from the command line.
 
 | Kind | Runs | Use for |
 |------|------|---------|
@@ -27,6 +27,8 @@ min_axiom_version = "0.1"
 kind = "wasm"                    # none | wasm | sidecar
 module = "backend/plugin.wasm"   # wasm
 # url = "http://myplugin:9000"   # sidecar
+# secret = "…"                   # sidecar: the key for the signature, 32 characters or more
+# pin = "sha256//…"              # sidecar: fingerprint of the key of its certificate
 allowed_hosts = []               # wasm: hosts reachable with the PDK's HTTP functions
 timeout_ms = 5000
 memory_max_pages = 1024          # 64 KiB pages
@@ -124,8 +126,9 @@ backslashes or control characters (`400`). Every request carries:
   `timestamp + "\n" + request_id + "\n" + method + "\n" + path + "\n" + X-Axiom-User`. It does
   not protect the query and the body; check `X-Axiom-Signature-V2` instead
 
-The key is printed by `axiom plugin secret <name>`. Reject requests with a wrong signature or an
-old timestamp; never trust `X-Axiom-User` without checking the signature. In Python:
+The key is `secret` in `plugin.toml`. Without that line AXIOM derives one from its `SECRET_KEY`.
+`axiom plugin secret <name>` prints the one that counts. Reject requests with a wrong signature or
+an old timestamp; never trust `X-Axiom-User` without checking the signature. In Python:
 
 ```python
 message = "\n".join(["v2", h["X-Axiom-Timestamp"], h["X-Axiom-Request-Id"], method, path, query,
@@ -133,3 +136,13 @@ message = "\n".join(["v2", h["X-Axiom-Timestamp"], h["X-Axiom-Request-Id"], meth
 expected = hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest()
 ok = hmac.compare_digest(expected, h["X-Axiom-Signature-V2"])
 ```
+
+If the certificate of the service comes from no public authority, put the fingerprint of its key into `pin`, as curl writes
+it for `--pinnedpubkey`. AXIOM then accepts this key under any name, and besides it every certificate that it would accept
+without `pin`:
+
+```sh
+openssl x509 -in service.pem -noout -pubkey | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64
+```
+
+Both lines stay on the server: AXIOM serves only the folder `static` of a plugin.

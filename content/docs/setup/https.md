@@ -138,10 +138,9 @@ because both use the same network.
 AXIOM and SIPHON can run on two machines or on one.
 
 **On two machines** each has its own proxy, set up with `--proxy`. SIPHON's plugin in AXIOM asks
-SIPHON under its usual address, so AXIOM's machine has to reach that on port 443. If SIPHON's
-certificate is an example or from your own authority, AXIOM must know that authority: the page
-[Import into AXIOM](https://siphon.securitybuffor.com/docs/axiom/import/)
-of SIPHON shows how.
+SIPHON under its usual address, so AXIOM's machine has to reach that on port 443. The plugin knows
+SIPHON's certificate, also when it is an example or from your own authority: see
+[Import into AXIOM](https://siphon.securitybuffor.com/docs/axiom/import/).
 
 **On one machine** only one proxy can have the ports 80 and 443, so `install.sh --proxy` refuses when
 SIPHON's proxy has them. That proxy serves AXIOM, too:

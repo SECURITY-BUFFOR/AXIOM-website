@@ -4,7 +4,8 @@ weight = 230
 description = "Scan import, numbering, Markdown export, webhooks and branding."
 +++
 
-These plugins are part of AXIOM. `axiom plugin enable <name>` switches one on, and a restart applies it.
+These plugins are part of AXIOM. `scanimport` and `mdexport` run from the start, the others when you
+[switch them on](/docs/plugins/installing/).
 
 ## Scan import
 

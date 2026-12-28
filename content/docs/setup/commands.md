@@ -16,4 +16,4 @@ In Docker, run a command with `docker compose exec axiom axiom <command>` in the
 | `axiom keygen` | Print new secrets for `app.env` |
 | `axiom check` | Validate configuration and connectivity |
 | `axiom backup --output FILE` / `axiom restore --input FILE --yes` | [Backups](/docs/setup/backups/) |
-| `axiom plugin list\|enable\|disable\|secret\|new` | [Plugins](/docs/plugins/writing/) |
+| `axiom plugin list\|enable\|disable\|secret\|new` | [Plugins](/docs/plugins/installing/) |

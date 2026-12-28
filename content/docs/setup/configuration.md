@@ -32,7 +32,7 @@ interface) or under **Settings** by superusers; they apply immediately.
 | `PDF_RENDERING_TIME_LIMIT` | `300` | Seconds per PDF. |
 | `PDF_RENDER_CONCURRENCY` | `2` | Parallel renders per instance. |
 | `SPELLCHECK_URL` | — | LanguageTool server for spell checking. |
-| `PLUGIN_DIRS` | — | Directories with plugins (comma separated), see [Plugins](/docs/plugins/writing/). |
+| `PLUGIN_DIRS` | — | Directories with plugins (comma separated). A plugin that is in several counts in the first. With Docker, plugins go into the folder `plugins` of AXIOM, see [Switch plugins on](/docs/plugins/installing/). |
 | `MFA_FIDO2_RP_ID` | first `ALLOWED_HOSTS` entry | WebAuthn relying party id for security keys. |
 | `MFA_SERVER_NAME` | `AXIOM` | Issuer name shown in authenticator apps. |
 | `EMAIL_HOST`, `EMAIL_PORT` (25), `EMAIL_USE_TLS`, `EMAIL_USE_SSL`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_TIMEOUT` (10), `DEFAULT_FROM_EMAIL` | — | Outgoing email (password reset). |
