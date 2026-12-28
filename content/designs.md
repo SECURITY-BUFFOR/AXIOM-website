@@ -22,10 +22,10 @@ text = 'A design decides which fields a report has and how the PDF looks. All of
 [[sections]]
   id = 'social-engineering'
   title = 'Social engineering report'
-  text = 'In English, for phishing campaigns run with SIPHON. The SIPHON plugin for AXIOM fills in the numbers: how far people went, how fast the first password and the first report came, and how services and departments compare.'
+  text = 'In English, for phishing campaigns run with SIPHON. The SIPHON plugin for AXIOM fills in the numbers: how far people went, how fast the first password and the first report came, and how services and departments compare. It also draws the flow graph of each scenario, with a framed place for a screenshot of the email and of every page.'
   [sections.image]
     file = 'images/designs/social-engineering-report.png'
-    alt = 'Three pages of the social engineering report: black cover with the typed computer, campaign results with bars for each step, and a finding about given passwords'
+    alt = 'Three pages of the social engineering report: black cover with the typed computer, campaign results with bars for each step, and the flow graph of a scenario with its email, pages and rules'
   [[sections.links]]
     label = 'Download the design'
     url = '/designs/security-buffor-social-engineering-report.tar.gz'
