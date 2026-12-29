@@ -47,6 +47,15 @@ count them all together. To answer over IPv4 only, set `BIND` to the IPv4 addres
 The proxy signs nobody in, so leave `REMOTE_USER_AUTH_ENABLED` off. It removes the header
 `Remote-User` from what people send; another name in `REMOTE_USER_AUTH_HEADER` it would let through.
 
+### Under another address
+
+The proxy answers for AXIOM only under the name in `deploy/proxy/.env`: `AXIOM_HOST`. Under the IP
+address of the machine, or any other name, a page says that this address is not allowed. It does not
+tell which one is, and nothing of such a visit reaches AXIOM.
+
+With `http://` the page opens at once. With `https://` browsers warn first. The proxy shows a
+certificate of its own there, because the one of AXIOM would tell its name.
+
 ### Replace the certificate
 
 The certificate can come from any authority. It must be for the host name of AXIOM, in PEM format.
