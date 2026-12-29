@@ -131,14 +131,13 @@ renews it. This only works if the name leads to this machine from the internet, 
 
 ### Update or stop it
 
-`deploy/update.sh` updates AXIOM and leaves the proxy alone. For a new version of Caddy, in
+`deploy/update.sh` updates AXIOM and starts the proxy anew with it. For a new version of Caddy, in
 `deploy/proxy`:
 
 ```sh
 docker compose pull && docker compose up -d --force-recreate --wait
 ```
 
-Run the second command also when an update of AXIOM changed something in `deploy/proxy`.
 `docker compose down` there stops the proxy. Do that before `docker compose down` in `deploy`,
 because both use the same network.
 
