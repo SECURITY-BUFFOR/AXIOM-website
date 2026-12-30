@@ -38,6 +38,8 @@ interface) or under **Settings** by superusers; they apply immediately.
 | `EMAIL_HOST`, `EMAIL_PORT` (25), `EMAIL_USE_TLS`, `EMAIL_USE_SSL`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_TIMEOUT` (10), `DEFAULT_FROM_EMAIL` | — | Outgoing email (password reset). |
 | `DISABLE_WEBSOCKETS` | `false` | Clients use the HTTP polling fallback for collaboration. |
 | `DISABLE_PERIODIC_TASKS` | `false` | Do not run maintenance in `axiom serve` (when `axiom worker` runs). |
+| `UPDATE_CHECK` | `true` | Ask GitHub once a day for a [new version](/docs/setup/updates/#when-a-new-version-is-out) and tell superusers. |
+| `UPDATE_CHECK_URL` | `Cargo.toml` on GitHub | Where the newest version is read, if you update from a copy of the source of your own: the address of the `Cargo.toml` there. |
 | `LOAD_CONFIGURATIONS_FROM_DB` | `true` | Use dynamic settings saved in the database. |
 | `UPLOAD_RANDOMIZE_NAME` | `true` | Add a random suffix to uploaded file names. |
 | `IMPORT_MAX_ENTRIES` | `10000` | Most files and folders an uploaded archive (design, template, project or notes import) may contain. |

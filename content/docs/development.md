@@ -94,6 +94,11 @@ backups, AI assistant, API tokens, login limits, route and format compatibility,
 and `crates/axiom-plugins/tests/` (build `plugins/demoplugin` first). Browser tests are in
 `web/e2e`.
 
+## Release
+
+Raise `version` in `Cargo.toml` before you push to `main`. Servers compare it with their own once a day; without a higher
+number nobody is told about the update.
+
 ## Layout
 
 ```
