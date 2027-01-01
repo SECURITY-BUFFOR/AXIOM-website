@@ -66,6 +66,8 @@ finding, section or note you have open in the editor, so "this finding" works as
 
 ## Tools
 
+Long notes and values come in parts; the assistant asks for the rest when it needs it.
+
 Reading (both modes):
 
 | Tool | Shown as | Purpose |
@@ -75,9 +77,9 @@ Reading (both modes):
 | `search_project` | Searched the project for … | Text or regular-expression search over sections, findings and notes; returns references, field paths and snippets. |
 | `find_templates` | Searched templates | Finding templates matching words or a tag: id, title, severity, tags, languages. |
 | `template_details` | Read template | All values of a template, in the project language when a translation exists. |
-| `read_guide` | Read guide | One of the project's guides (see below); offered only when guides exist. |
+| `read_guide` | Read guide | The project's instructions, or one of its guides (see below). |
 | `plan_steps` | Plan | A short to-do list the model keeps for longer jobs; shown as a checklist in the chat. |
-| `ask_question` | (shown as a question card) | Asks you something, optionally with choices; the run pauses until you answer. |
+| `ask_question` | (shown as a question card) | Asks you something, optionally with choices, one question at a time; the run pauses until you answer. |
 | `delegate` | Helper finished | Hands a self-contained reading task to a helper that starts with an empty context and can only read; the helper's final answer comes back as the result. |
 | `inspect_image` | Looked at image | Has an image of the project (`/images/name/…`) described by the vision model; offered only when one is configured. |
 
@@ -98,15 +100,15 @@ project settings, members, designs or templates, and cannot delete anything.
 
 A **top-level project note titled `Assistant instructions`** (case does not matter) holds
 instructions for the assistant in this project, for example naming conventions, the tone of
-the report or which template set to prefer. Its text is added to the system prompt of every chat
-in the project.
+the report or which template set to prefer. The assistant reads it with the tool `read_guide` before it does anything else, and
+again when it has changed.
 
 Notes **below** it are **guides** for particular tasks ("Retest findings", "Executive summary
 style", …). The model sees each guide's title and first line and reads the full guide when a
 task fits it.
 
 The instructions note and its guides are not shown to the model as ordinary project notes, do
-not show up in its searches, and cannot be changed by the assistant. Everybody who can edit the
+not show up in its searches, and can be neither written nor changed by the assistant. Everybody who can edit the
 project's notes can edit them, so treat them like any other shared project text.
 
 ## Safety

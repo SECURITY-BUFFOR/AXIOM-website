@@ -41,8 +41,8 @@ This page says what AXIOM protects and how, and what you should know before you 
 
 ## Dependency and code checks
 
-Run before each release: `cargo audit` and `cargo deny` (advisories, licences, sources), `npm audit` for the web
-interface, clippy with warnings as errors, robustness tests for the archive importer and the
+GitHub runs `cargo deny` (advisories, licences, sources) and `npm audit` for the web interface before each release, which waits for
+them, and once a week. Every change gets clippy with warnings as errors, robustness tests for the archive importer and the
 collaboration decoder, browser tests (`web/e2e`).
 
 Reviewed advisories without a fixed release (`.cargo/audit.toml`, `deny.toml`):

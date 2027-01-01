@@ -8,14 +8,25 @@ One script does the whole update. Run it on the server, in the folder of AXIOM:
 
 ```sh
 deploy/update.sh                                                # source installs: git pull, build
-deploy/update.sh --image registry.example.com/axiom:1.1.0      # installs from images you built and pushed
+deploy/update.sh --image registry.example.com/axiom:1.2.0      # installs from images you built and pushed
 ```
 
 The script makes a backup into `deploy/backups/`, updates (image installs are never rebuilt from
-source; without `--image` they pull the configured tags again), restarts (migrations run on
+source; without `--image` they pull the configured tags again, so a new version needs its name), restarts (migrations run on
 start), waits for AXIOM and runs `axiom check`, which fails the update when the database,
-migrations or Redis are not in order. Releases follow semantic versioning; read `CHANGELOG.md` before major
-upgrades. Downgrades are not supported: restore the backup made before the upgrade instead.
+migrations or Redis are not in order. It also brings the files in `deploy` of the new version; for an unpacked archive it prints
+the command that gets them. Updating needs Docker 25 or newer.
+
+Every run also gets the newest Chromium and system packages in the images, and the newest PostgreSQL 16, Redis 7 and proxy. So
+it is worth running now and then without a new version, too.
+
+Releases follow semantic versioning; read the [changelog](https://github.com/SECURITY-BUFFOR/AXIOM/blob/main/CHANGELOG.md) before major
+upgrades.
+
+## When an update fails
+
+The script says what went wrong and prints the steps that go back to the version before, with the backup that it has just made.
+What was entered after that backup is lost. Otherwise there is no way back to an older version.
 
 ## When a new version is out
 

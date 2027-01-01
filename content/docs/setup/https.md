@@ -131,7 +131,7 @@ renews it. This only works if the name leads to this machine from the internet, 
 
 ### Update or stop it
 
-`deploy/update.sh` updates AXIOM and starts the proxy anew with it. For a new version of Caddy, in
+`deploy/update.sh` updates AXIOM and its proxy, with a new version of Caddy when there is one. To update only Caddy, in
 `deploy/proxy`:
 
 ```sh

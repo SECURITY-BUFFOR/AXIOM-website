@@ -37,7 +37,7 @@ The installer
    starter design and finding templates (`axiom seed`);
 5. with `--proxy`, starts the [HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-axiom) in front of it.
 
-Options: `--port 127.0.0.1:8000` (published address; keep it on localhost behind the proxy),
+Options: `--keys <old app.env>` (the keys of [another server](/docs/setup/backups/#move-to-another-server)), `--port 127.0.0.1:8000` (published address; keep it on localhost behind the proxy),
 `--no-tls` (cookies without `Secure`, only for testing), `--force-wildcard` (no host name; this
 disables origin checks, FIDO2 and password reset). `--proxy` works with neither of the last two.
 Set `COMPOSE_PROJECT_NAME` in the environment for a second installation on the same machine; the

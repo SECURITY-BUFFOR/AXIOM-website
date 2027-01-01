@@ -16,7 +16,7 @@ the findings they would become, deselect what you do not want and import the res
 | --- | --- | --- |
 | Nessus | `.nessus` (v2 XML) | plugin ID |
 | Nmap | XML output (`-oX`) | `open-services` (one finding for all open ports) |
-| Burp Suite | XML issue export | issue type (decimal) |
+| Burp Suite | XML issue export | issue type (decimal). Issues of extensions share one type, so they are told apart by their title, too |
 | OWASP ZAP | traditional XML or JSON report | alert reference, else plugin id |
 
 The format is recognised from the content, not the file name. Results of the same check are
@@ -59,7 +59,7 @@ Plugin `numbering`, formerly `projectnumber`: gives every new project the next n
 adds it to the project's tags, so it shows in the project list and reaches report templates
 with the other tags. `PLUGIN_NUMBERING_FORMAT` builds the tag (default `#{n}`): `{n}` is the
 number (`{n:03}` pads it to three digits), `{year}`, `{yy}` and `{month}` the creation date,
-e.g. `SB-{year}-{n:03}` → `SB-2026-007`. With the year in the format, numbering restarts every
+e.g. `SB-{year}-{n:03}` → `SB-2026-007`. The format must contain `{n}`; it is padded to at most 20 digits. With the year in the format, numbering restarts every
 year. `PLUGIN_NUMBERING_START` is the lowest number handed out. The counter lives in the
 plugin's key-value store; `GET /api/plugins/<id>/api/projects/<project>` returns a project's
 `{number, tag}`.
@@ -71,7 +71,7 @@ Plugin `mdexport`, formerly `markdownexport`: the project page "Markdown export"
 with links), `sections/NN-<id>.md` and `findings/NN-<title>.md` (report order), each with
 YAML front matter (title, status, assignee; findings also severity, CVSS vector and score),
 and the images and files the texts reference in `images/` and `files/`, with the links
-rewritten to them. `?format=md` returns the whole report as one Markdown document instead.
+rewritten to them. When one of them cannot be read, `missing-files.txt` names it. `?format=md` returns the whole report as one Markdown document instead.
 
 ## Webhooks
 
@@ -80,9 +80,10 @@ Plugin `hooks`, formerly `webhooks`: setting `PLUGIN_HOOKS_ENDPOINTS`, a JSON li
 for all). Each matching event is POSTed as `{"event", "timestamp", "data": {"project_id",
 "object_id", "user_id", "details"}}` with `X-Axiom-Event`, `X-Axiom-Delivery` and, with a
 secret, `X-Axiom-Signature: sha256=<hex HMAC-SHA256 of the body>`. Deliveries without a 2xx
-answer are retried after 2, 10 and 30 seconds; live edits are sent at most every 30 seconds
+answer are retried after 2, 10 and 30 seconds. Each address gets its events in order, the next one only after that, and what
+waits is sent after a restart. So an event can come twice, with the same `X-Axiom-Delivery`. Live edits are sent at most every 30 seconds
 per object. The administration page "Webhooks" edits the endpoints, sends a test event
-(`ping`) and shows the last 200 deliveries (`GET …/deliveries`, `GET …/endpoints`,
+(`ping`) and shows the last 200 deliveries, with the address but without its path, which often is a password (`GET …/deliveries`, `GET …/endpoints`,
 `POST …/test`, superusers in superuser mode).
 
 ## Branding

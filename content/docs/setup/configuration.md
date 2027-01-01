@@ -8,11 +8,15 @@ AXIOM reads **static settings** from the environment (`deploy/app.env`); they ne
 **Dynamic settings** can be set in the environment too (then they are read-only in the web
 interface) or under **Settings** by superusers; they apply immediately.
 
+Put a value with `$`, `#`, quotes or spaces in single quotes: `EMAIL_HOST_PASSWORD='pa$word'`. AXIOM does not start with a value
+that it cannot use, such as `EMAIL_PORT=smtp`, and says which one it is. `docker compose run --rm axiom check` says so before
+you restart it.
+
 | Setting | Default | Description |
 |---|---|---|
 | `SECRET_KEY` | — | Signs sessions and tokens. Required, at least 50 random characters (`axiom keygen`). |
 | `ENCRYPTION_KEYS` | — | JSON list of data encryption keys (`[{"id": "…", "key": "<base64 32 bytes>", "cipher": "AES-GCM", "revoked": false}]`). Losing them makes data unrecoverable. |
-| `DEFAULT_ENCRYPTION_KEY_ID` | — | Key used for new data; older keys still decrypt. Rotate by adding a key and switching this id. |
+| `DEFAULT_ENCRYPTION_KEY_ID` | — | Key used for new data; older keys still decrypt. AXIOM does not start without a usable one. Rotate by adding a key and switching this id. |
 | `ENCRYPTION_PLAINTEXT_FALLBACK` | `false` | Read unencrypted values (data imported from instances without encryption). |
 | `BACKUP_KEY` | — | Encrypts backups; at least 20 characters. Without it backups are disabled. |
 | `ALLOWED_HOSTS` | `*` | Host names of the instance (comma separated). Needed for origin checks, FIDO2, password reset. |
@@ -20,7 +24,7 @@ interface) or under **Settings** by superusers; they apply immediately.
 | `USE_X_FORWARDED_HOST` | `false` | Trust `X-Forwarded-Host` from the reverse proxy. |
 | `USE_X_FORWARDED_FOR` | `false` | Take the client address (login limits) from the last `X-Forwarded-For` entry, which the reverse proxy must set. Enable only behind a proxy. |
 | `DATABASE_URL` | — | `postgres://user:password@host:5432/db` (or `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD`). |
-| `DATABASE_POOL_MAX` | `8` | Database connections per process. |
+| `DATABASE_POOL_MAX` | `8` | Database connections per process, at least 3. |
 | `REDIS_URL` | — | `redis://:password@host:6379/0`. Needed for several instances (collaboration fan-out, job queue); without it one instance works alone. Queued jobs go to `axiom worker` when one is running and run in the server process otherwise. |
 | `BIND_ADDRESS` | `0.0.0.0:8000` | Listen address of `axiom serve`. |
 | `SESSION_COOKIE_AGE` | `50400` | Session lifetime in seconds. |
@@ -29,7 +33,7 @@ interface) or under **Settings** by superusers; they apply immediately.
 | `PDF_SIDECAR_URL` | — | PDF service (WeasyPrint). Without it Chromium prints PDFs (reduced fidelity). |
 | `PDF_RENDER_SCRIPT_PATH` | — | Report render bundle (`web/rendering/dist/bundle.js`). |
 | `CHROMIUM_EXECUTABLE` | auto | Chromium used for HTML rendering. |
-| `PDF_RENDERING_TIME_LIMIT` | `300` | Seconds per PDF. |
+| `PDF_RENDERING_TIME_LIMIT` | `300` | Seconds per PDF, in AXIOM and in the PDF service. The time in the queue does not count; after two minutes there, AXIOM says that the server is busy. |
 | `PDF_RENDER_CONCURRENCY` | `2` | Parallel renders per instance. |
 | `SPELLCHECK_URL` | — | LanguageTool server for spell checking. |
 | `PLUGIN_DIRS` | — | Directories with plugins (comma separated). A plugin that is in several counts in the first. With Docker, plugins go into the folder `plugins` of AXIOM, see [Switch plugins on](/docs/plugins/installing/). |

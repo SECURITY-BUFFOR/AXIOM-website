@@ -20,7 +20,9 @@ fields in the section *Meta*: change their defaults in the design, and every new
   sorting.
 * Types: `string`, `markdown`, `cvss`, `cwe`, `date`, `number`, `boolean`, `enum`, `combobox`,
   `user`, `json`, `object` (nested fields) and `list` (of any type). Fields have a label, a
-  default, `required` (checked before publishing), help text and spell checking.
+  default, `required` (checked before publishing), help text and spell checking. New report fields cannot be called `id`,
+  `created`, `language`, `tags` or `findings`, and new finding fields not `id`, `created`, `order` or `data`: templates have
+  values with these names already.
 * **Finding ordering** (for example CVSS descending, then title) and optional **grouping**.
 * **Default notes** are copied into every new project's notebook (they can be imported from a
   notes export with *Import default notes*).

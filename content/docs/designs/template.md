@@ -32,6 +32,9 @@ Values by type: `cvss` → `{vector, score, level ("critical"…"info"), level_n
 `{value: "CWE-79", id, name, description}`, `enum` → `{value, label}`, `user` → user object,
 `date` → `YYYY-MM-DD`, `markdown` → the source text (render it with `<markdown>`).
 
+Markdown texts can contain `{{ … }}`, too. When such an expression fails, as in a payload that only looks like one, the text stays
+as it was written, and the messages of the preview name it.
+
 Components:
 
 | Component | |

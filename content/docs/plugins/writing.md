@@ -49,7 +49,10 @@ events = ["project.*", "finding.created"]
 Events: `project.created`, `project.updated`, `project.finished`, `project.archived`,
 `project.deleted`, `finding.created`, `finding.updated`, `finding.deleted`, `section.updated`.
 Event JSON: `{type, project_id, object_id, user_id, timestamp, data}`; live edits carry
-`data.live = true`.
+`data.live = true` and come at most every 30 seconds for each object.
+
+A plugin is not started when its manifest names a setting that belongs to AXIOM or another plugin, or when one of its settings
+has a value that it cannot use. `axiom plugin list` says why.
 
 ## Frontend
 
@@ -94,8 +97,8 @@ Exports:
 
 * `handle_http(request) -> response` for `/api/plugins/<id>/api/<path>` (logged-in users only).
   Request: `{method, path, query, headers, body, body_base64, user}`; response:
-  `{status, headers, body}` (a JSON `body` is sent as JSON). Plugins cannot set cookies or
-  security headers.
+  `{status, headers, body}` (a JSON `body` is sent as JSON). Of the headers,
+  `content-type`, `content-disposition`, `content-language`, `etag` and `location` are passed on.
 * `on_event(event)` for subscribed events.
 
 Host functions (strings in and out):
@@ -113,7 +116,8 @@ so a plugin can never see more than the user it serves.
 ## Sidecar plugins
 
 AXIOM forwards `/api/plugins/<id>/api/<path>` to `<url>/<path>` and POSTs subscribed events to
-`<url>/events` (`{"event": …}`). Users cannot call `/events`, nor paths with `.` or `..` segments,
+`<url>/events` (`{"event": …}`). Without a 2xx answer it sends an event again after 2, 10 and 30 seconds, so the same one can
+come twice. Users cannot call `/events`, nor paths with `.` or `..` segments,
 backslashes or control characters (`400`). Every request carries:
 
 * `X-Axiom-Plugin`, `X-Axiom-Timestamp` (unix seconds), `X-Axiom-Request-Id`
