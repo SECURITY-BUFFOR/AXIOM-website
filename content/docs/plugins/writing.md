@@ -85,13 +85,13 @@ It brings the AXIOM fonts and colours and follows the user's light or dark theme
 face (`--ax-machine`) is for headings and buttons, at 16px or 32px only. Building blocks: `.ax-page` (page
 container), `.ax-title`, `.ax-lead`, `.ax-card`, `.ax-row`, `.ax-field` (label + input),
 `.ax-check`, `.ax-btn` and `.ax-btn--primary`, `.ax-drop` (file drop area), `.ax-status`
-(`.is-ok`, `.is-error`), `.ax-list`, `.ax-muted`. The demo plugin and the builtin "Import scan"
+(`.is-ok`, `.is-error`), `.ax-list`, `.ax-muted`. The [demo plugin](/docs/plugins/demo/) and the builtin "Import scan"
 page use it.
 
 ## WebAssembly plugins
 
 Build with [extism-pdk](https://github.com/extism/rust-pdk) for `wasm32-unknown-unknown`
-(`axiom plugin new <name>` creates a working skeleton; `plugins/demoplugin` shows every feature).
+(`axiom plugin new <name>` creates a working skeleton; the [demo plugin](/docs/plugins/demo/) shows every feature).
 
 Exports:
 

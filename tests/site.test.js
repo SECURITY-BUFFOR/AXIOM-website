@@ -46,6 +46,13 @@ test("every design can be seen, opened as a PDF and downloaded as an archive tha
   }
 });
 
+test("the demo plugin is a download that can be unpacked in the folder plugins", () => {
+  const url = read("docs/plugins/demo/index.html").match(/href="?([^"\s>]+\.zip)/)[1];
+  const zip = fs.readFileSync(path.join(root, url)).toString("latin1");
+  assert.ok(zip.startsWith("PK"));
+  for (const name of ["plugin.toml", "backend/plugin.wasm", "backend/src/lib.rs", "static/index.html"]) assert.ok(zip.includes(`demoplugin/${name}`), name);
+});
+
 test("the menu marks the page that is open", () => {
   for (const [p, url] of [["designs/index.html", "/designs/"], ["docs/index.html", "/docs/"]]) {
     const marked = read(p).match(/<nav aria-label="?Main"?>.*?<\/nav>/s)[0].match(/<a [^>]*aria-current[^>]*>/g);

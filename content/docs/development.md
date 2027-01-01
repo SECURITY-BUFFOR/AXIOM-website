@@ -91,7 +91,7 @@ again. `scripts/install-test.sh proxy` runs only the part with the HTTPS proxy.
 
 The suites live in `crates/axiom-http/tests/` (API, collaboration, notes, lifecycle, archiving,
 backups, AI assistant, API tokens, login limits, route and format compatibility, starter content)
-and `crates/axiom-plugins/tests/` (build `plugins/demoplugin` first). Browser tests are in
+and `crates/axiom-plugins/tests/` (build `tests/plugins/demoplugin` first). Browser tests are in
 `web/e2e`.
 
 ## Release
@@ -119,7 +119,8 @@ migrations/           SQL migrations
 web/                  web app, render bundle, markdown pipeline, browser tests
 pdf-sidecar/          WeasyPrint page layout service
 designs/              starter design and finding templates
-plugins/demoplugin    example WebAssembly plugin
+plugins/              plugins of this machine, not in git
+tests/plugins/        the demo plugin, which the tests use
 deploy/               Docker Compose stacks, installer and update scripts
 deploy/proxy/         HTTPS proxy (Caddy) in front of AXIOM, scripts for its certificates
 ```
