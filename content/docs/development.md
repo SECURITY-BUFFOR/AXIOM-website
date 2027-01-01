@@ -72,6 +72,9 @@ see. If you also start `axiom serve` on the test database (for the browser tests
 run it without `ENCRYPTION_KEYS` and with `ENCRYPTION_PLAINTEXT_FALLBACK=true`. Data that server
 encrypts cannot be read by the tests, and their project lists then fail with a `crypto` error.
 
+`scripts/test.sh` does all of this with a database, Redis and PDF service of its own in Docker: formatting, clippy and all Rust
+tests. GitHub runs it for every change. The same by hand:
+
 ```sh
 cargo test --workspace                                   # unit tests, no services needed
 
@@ -98,6 +101,10 @@ and `crates/axiom-plugins/tests/` (build `tests/plugins/demoplugin` first). Brow
 
 Raise `version` in `Cargo.toml` before you push to `main`. Servers compare it with their own once a day; without a higher
 number nobody is told about the update.
+
+Say in `CHANGELOG.md` what is new, under that version. The rest happens by itself: when `main` has a higher version than the
+last release, GitHub runs the tests, builds the images for amd64 and arm64, puts them on `ghcr.io/security-buffor` and makes a
+release with a tag, what the installer needs. It stops when a test fails or the changelog does not mention the version.
 
 ## Layout
 

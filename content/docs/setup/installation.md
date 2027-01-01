@@ -30,12 +30,16 @@ The installer
    fresh `SECRET_KEY`, `ENCRYPTION_KEYS`, `DEFAULT_ENCRYPTION_KEY_ID`, `BACKUP_KEY` and the
    service addresses (`DATABASE_URL`, `REDIS_URL`, `PDF_SIDECAR_URL`; change them there to use
    external services);
-3. builds the images from the source, or uses images you built and pushed to your own registry
-   with `--image registry.example.com/axiom:<version>` (the PDF image is derived as
-   `…/axiom-pdf:<version>`; pass `--pdf-image` for other names);
+3. builds the images from the source, or uses [ready-made ones](https://github.com/SECURITY-BUFFOR/AXIOM/releases)
+   with `--image ghcr.io/security-buffor/axiom:<version>`, also from a registry of your own (the PDF image is
+   derived as `…/axiom-pdf:<version>`; pass `--pdf-image` for other names);
 4. starts the stack, applies the database migrations, creates the superuser and loads the
    starter design and finding templates (`axiom seed`);
 5. with `--proxy`, starts the [HTTPS proxy](/docs/setup/https/#the-proxy-that-comes-with-axiom) in front of it.
+
+Instead of cloning the repository, you can unpack the archive of a
+[release](https://github.com/SECURITY-BUFFOR/AXIOM/releases), `axiom-<version>-deploy.tar.gz`. Its installer takes the images of
+that version.
 
 Options: `--keys <old app.env>` (the keys of [another server](/docs/setup/backups/#move-to-another-server)), `--port 127.0.0.1:8000` (published address; keep it on localhost behind the proxy),
 `--no-tls` (cookies without `Secure`, only for testing), `--force-wildcard` (no host name; this

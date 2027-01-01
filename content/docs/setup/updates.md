@@ -7,8 +7,8 @@ description = "Update AXIOM to a new version."
 One script does the whole update. Run it on the server, in the folder of AXIOM:
 
 ```sh
-deploy/update.sh                                                # source installs: git pull, build
-deploy/update.sh --image registry.example.com/axiom:1.2.0      # installs from images you built and pushed
+deploy/update.sh                                               # source installs: git pull, build
+deploy/update.sh --image ghcr.io/security-buffor/axiom:1.2.0    # installs from images
 ```
 
 The script makes a backup into `deploy/backups/`, updates (image installs are never rebuilt from
